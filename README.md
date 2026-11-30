@@ -8,7 +8,7 @@ EECE 648 project: Mouhammed Soumaille, Omar Sinno, Fouad Hassanieh.
 ## Layout
 
 ```
-solver/         Task 1: core solver (MATLAB + CVX)
+solver/         Task 1: core solver (MATLAB + YALMIP)
 validation/     Task 2: theory + validation checks (Python)
 sensitivity/    Task 3: sensitivity analysis
 results/        caseA.mat ... caseE.mat saved by the solver
