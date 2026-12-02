@@ -54,12 +54,12 @@ def plot_nonlinear(sol, res, name, outdir):
     plt.close(fig)
 
 
-def main(results_dir="results", fig_dir="figures/validation"):
+def main(results_dir="solver/results", fig_dir="validation/figures"):
     os.makedirs(fig_dir, exist_ok=True)
     rows = []
 
     for name in "ABCDE":
-        path = os.path.join(results_dir, f"case{name}.mat")
+        path = os.path.join(results_dir, f"case_{name}.mat")
         if not os.path.exists(path):
             print(f"skipping case {name}: {path} not found")
             continue

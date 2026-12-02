@@ -12,21 +12,24 @@ def _as_3xn(a):
     a = np.atleast_2d(np.asarray(a, dtype=float))
     return a if a.shape[0] == 3 else a.T
 
-t
 def load_solution(path):
-    # read a .mat file saved by the MATLAB solver
-    d = loadmat(path, squeeze_me=True)
+    # read a .mat file saved by solver/run_all_cases.m
+    # the file holds a struct called "sol"; u and sigma have N+1 columns,
+    # the last one is the node at tf, which no time step uses
+    d = loadmat(path, squeeze_me=True, struct_as_record=False)
+    s = d["sol"]
+    N = int(s.N)
     sol = {
-        "r": _as_3xn(d["r"]),
-        "v": _as_3xn(d["v"]),
-        "z": np.ravel(d["z"]).astype(float),
-        "u": _as_3xn(d["u"]),
-        "sigma": np.ravel(d["sigma"]).astype(float),
-        "tf": float(d["tf"]),
-        "status": str(d.get("status", "")),
+        "r": _as_3xn(s.r),
+        "v": _as_3xn(s.v),
+        "z": np.ravel(s.z).astype(float),
+        "u": _as_3xn(s.u)[:, :N],
+        "sigma": np.ravel(s.sigma).astype(float)[:N],
+        "tf": float(s.tf),
+        "status": "feasible" if s.feasible else "infeasible",
     }
-    sol["N"] = sol["u"].shape[1]
-    sol["dt"] = sol["tf"] / sol["N"]
+    sol["N"] = N
+    sol["dt"] = sol["tf"] / N
     return sol
 
 
