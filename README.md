@@ -108,6 +108,11 @@ last node is never applied.
 - Case E: MATLAB occasionally reports a feasible t_f as infeasible, so its t_f* is less certain.
 - The model ignores drag, wind, attitude dynamics and navigation uncertainty.
 
+## AI use
+
+AI assistance (Claude, by Anthropic) was used to prepare the presentation slides and speaker script, for the
+Python cross-check, sensitivity and validation runs, and to write this README.
+
 ## Reference
 
 B. Açıkmeşe, S. R. Ploen. Convex programming approach to powered descent guidance for Mars landing.
